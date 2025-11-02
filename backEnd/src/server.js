@@ -1,20 +1,20 @@
 import express from  'express'
 import { connectDB } from './routes/config/db.js';
-import router from './routes/taskRouters.js';
+import taskRoute from  "./routes/taskRouters.js"
 import dotenv from "dotenv"
-
 dotenv.config()
 
 const PORT =process.env.PORT || 5001
-const app= express()
-
+ const app = express()
+ app.use("api/task",taskRoute )
  connectDB()
 
-app.use("/api/task",router)
+app.use(express.json())
 
-app.listen(PORT,()=>{
-  console.log("server dg hoat dong tren 5001");
-})
-
+ app.use("/api/tasks",taskRoute)
+ app.listen(PORT ,()=>{
+  console.log(`Server hoat dong tren ${PORT}`);
+  
+ })
 
  

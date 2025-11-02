@@ -3,24 +3,24 @@ import mongoose from "mongoose";
 const taskSchema = new mongoose.Schema(
   {
     title: {
-      type:String,
-      required:true,
-      trim:true
+      type: String,
+      trim: true,
+      required: true,
     },
-    status:{
-      type:String,
-      enum:["active", "complete"],
-      default :"active"
+    status: {
+      type: String,
+      enum: ["active", "completed"],
+      default: "active",
     },
-    completedAt :{
+    completedAt: {
       type: Date,
-      default: null
+      required: false,
+      default: null,
     },
   },
   {
-    timestamps :true //createAt va updateAt tu dong thme vao
+    timestamps: true,
   }
-)
-
-const Task= mongoose.model("Task",taskSchema)
-export default Task
+);
+const Task = mongoose.model("Task", taskSchema);
+export default Task;
